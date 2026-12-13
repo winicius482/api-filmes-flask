@@ -1,10 +1,12 @@
 from flask import Flask, jsonify, request  # pyright: ignore[reportMissingImports]
+import os
 import sqlite3
 from datetime import datetime
 
 api = Flask(__name__)
 
-db_path = 'C:/Users/winic/OneDrive/Área de trabalho/projeto API/filmes.db'
+# Banco SQLite na mesma pasta do script
+db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'filmes.db')
 
 # Inicializar tabela de histórico
 def inicializar_historico():
@@ -210,8 +212,9 @@ def obter_historico_completo():
     
     return jsonify(resultado)
 
-# Inicia a API (SEMPRE NO FINAL)
-api.run(port=5000, host='localhost', debug=True)
+# Inicia a API apenas quando o arquivo é executado diretamente
+if __name__ == '__main__':
+    api.run(port=5000, host='localhost', debug=True)
 
     
 

@@ -14,7 +14,7 @@ def client():
 @pytest.fixture(autouse=True)
 def limpar_historico():
     """Limpar histórico de edições antes de cada teste"""
-    db_path = 'C:/Users/winic/OneDrive/Área de trabalho/projeto API/filmes.db'
+    db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'filmes.db')
     if os.path.exists(db_path):
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
